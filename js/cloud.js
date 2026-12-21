@@ -2,6 +2,9 @@ import { showToast } from './utils.js';
 
 const API_URL = 'https://nova.varandal.de/api/collections/shared_drills/records';
 
+// Host name shown in the share dialog, so the text always matches the real server
+export const SHARE_SERVER_HOST = new URL(API_URL).host;
+
 // Helper: Generate 3 Random Letters + 3 Random Digits
 function generateCode() {
     const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -49,7 +52,8 @@ export async function downloadDrill(code) {
     const cleanCode = code.trim().toUpperCase();
 
     // PocketBase Filter
-    const url = `${API_URL}?filter=(share_code='${cleanCode}')`;
+    if (!/^[A-Z0-9]{6}$/.test(cleanCode)) return null;   // never put anything else into the server query
+    const url = `${API_URL}?filter=${encodeURIComponent(`(share_code='${cleanCode}')`)}`;
     
     const response = await fetch(url);
     if (!response.ok) throw new Error("Network error");
@@ -65,7 +69,7 @@ export async function downloadDrill(code) {
 
 async function checkCodeExists(code) {
     try {
-        const url = `${API_URL}?filter=(share_code='${code}')&fields=id`;
+        const url = `${API_URL}?filter=${encodeURIComponent(`(share_code='${code}')`)}&fields=id`;
         const res = await fetch(url);
         const json = await res.json();
         return json.items && json.items.length > 0;

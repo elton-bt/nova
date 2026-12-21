@@ -105,3 +105,28 @@ export const DEFAULT_DRILLS = {
         random: true 
     }
 };
+// --- v3 storage keys (v2 keys are only ever READ, by migration.js) ---
+export const KEYS = {
+    collections: 'nova3_collections',
+    drills: 'nova3_drills',
+    defaults: 'nova3_defaults',
+    stats: 'nova3_stats',
+    theme: 'nova3_theme',
+    countdown: 'nova3_countdown',
+    goal: 'nova3_goal',
+    testReps: 'nova3_test_reps',
+    remoteKey: 'nova3_remote_key',
+    mqtt: 'nova3_mqtt',
+    recentMax: 'nova3_recent_max',
+    mqttSession: 'nova3_mqtt_session',
+    mqttQueue: 'nova3_mqtt_reports',
+    mqttLast: 'nova3_mqtt_last',
+    history: 'nova3_history',
+    lastPlayed: 'nova3_last_played',
+    migrated: 'nova3_migrated'
+};
+
+export const MAX_COLLECTIONS = 50;
+// The robot plays at most 9 balls per drill (tested: 10 balls -> only 8 or 9 played, 11 -> error, 15+ -> disconnect)
+export const MAX_BALLS = 9;
+export const MAX_DRILLS_PER_COLLECTION = 100;
